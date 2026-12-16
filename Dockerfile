@@ -1,4 +1,4 @@
-FROM python:3.12-slim
+FROM public.ecr.aws/docker/library/python:3.12-slim
 
 # Create a non-root user for production security
 RUN useradd --create-home --shell /bin/bash appuser
