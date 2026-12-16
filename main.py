@@ -8,6 +8,7 @@ from slowapi.errors import RateLimitExceeded
 from slowapi.util import get_remote_address
 from security import guard_input
 from rag_engine import query_rag
+from pydantic import BaseModel, ConfigDict, Field
 
 # 1. Structured JSON Logger
 logger = logging.getLogger("finguard")
@@ -43,7 +44,14 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 
 class QueryRequest(BaseModel):
-    query: str
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    query: str = Field(
+        ...,
+        min_length=2,
+        max_length=500,
+        description="Banking support question (2–500 characters).",
+    )
 
 
 @app.get("/health")
