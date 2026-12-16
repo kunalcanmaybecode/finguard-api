@@ -1,12 +1,9 @@
 import os
-
 os.environ["LANGSMITH_TRACING"] = "false"
-
 from unittest.mock import MagicMock
 import pytest
 from fastapi.testclient import TestClient
 from langchain_core.messages import AIMessage
-
 import main
 import rag_engine
 
